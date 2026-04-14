@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Persona Pattern",
+  "version": "1.0.0",
+  "description": "Continuous Identity Verification via Behavioral Biometrics",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Open Persona Pattern Dashboard"
+  }
+}
